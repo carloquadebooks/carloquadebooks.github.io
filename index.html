@@ -149,9 +149,8 @@
   ROMAN.forEach(r => travel.push({ kind: 'part', roman: r }));
   travel.push({ kind: 'skull' });
 
-  // The column runs skull-at-top to tail-at-bottom, so the page opens on the
-  // tail and a downward drag pulls the next bone down into view — the hand
-  // drags the world, the way Chad specified.
+  // The column runs in travel order — Prologue at the top, Capstone at the
+  // bottom. Swipe up climbs the spine; swipe down goes back. A normal page.
   const journey = document.getElementById('journey');
   const sections = travel.map((p, ti) => {
     const s = document.createElement('section');
@@ -163,7 +162,7 @@
     s.appendChild(img);
     return s;
   });
-  sections.slice().reverse().forEach(s => journey.appendChild(s));
+  sections.forEach(s => journey.appendChild(s));
 
   const kicker = document.getElementById('kicker'), title = document.getElementById('title'),
         line = document.getElementById('line'), actions = document.getElementById('actions'),
