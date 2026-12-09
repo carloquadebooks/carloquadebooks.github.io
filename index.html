@@ -264,14 +264,16 @@
     moving = true; setTimeout(() => moving = false, 800);
   }
 
-  // One gesture = one vertebra. No free scroll.
-  addEventListener('wheel', e => { if (!moving) go(cur + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
+  // One gesture = one vertebra. No free scroll. Natural direction (Chad, 2026-12-09):
+  // swiping or scrolling up moves down the spine; down moves up it — the page answers
+  // the hand the way every page does.
+  addEventListener('wheel', e => { if (!moving) go(cur + (e.deltaY > 0 ? -1 : 1)); }, { passive: true });
   let ty = null;
   addEventListener('touchstart', e => ty = e.touches[0].clientY, { passive: true });
   addEventListener('touchend', e => {
     if (ty === null || moving) return;
     const d = ty - e.changedTouches[0].clientY;
-    if (Math.abs(d) > 42) go(cur + (d > 0 ? 1 : -1));
+    if (Math.abs(d) > 42) go(cur + (d > 0 ? -1 : 1));
     ty = null;
   }, { passive: true });
   addEventListener('keydown', e => {
