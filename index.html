@@ -188,6 +188,9 @@
   }
 
   let cur = 0;
+  function goTo(ti) {
+    journey.scrollTo({ top: ti * journey.clientHeight, behavior: 'smooth' });
+  }
   function show(ti) {
     cur = ti;
     const c = content(travel[ti]);
@@ -200,8 +203,8 @@
       : '<span class="btn disabled" aria-disabled="true">' + a[0] + '</span>'
     ).join('');
     readout.classList.remove('swap'); void readout.offsetWidth; readout.classList.add('swap');
-    upBtn.disabled = ti === travel.length - 1;
-    downBtn.disabled = ti === 0;
+    upBtn.disabled = ti === 0;
+    downBtn.disabled = ti === travel.length - 1;
     sections.forEach(s => s.classList.toggle('lit', +s.dataset.travel === ti));
   }
 
@@ -211,18 +214,16 @@
   sections.forEach(s => io.observe(s));
 
   function step(d) {
-    const ti = Math.max(0, Math.min(travel.length - 1, cur + d));
-    sections[ti].scrollIntoView({ behavior: 'smooth' });
+    goTo(Math.max(0, Math.min(travel.length - 1, cur + d)));
   }
-  upBtn.onclick = () => step(1);
-  downBtn.onclick = () => step(-1);
+  // The arrows are literal: down takes you down the page, up takes you back.
+  upBtn.onclick = () => step(-1);
+  downBtn.onclick = () => step(1);
   addEventListener('keydown', e => {
-    if (e.key === 'ArrowUp') step(1);
-    if (e.key === 'ArrowDown') step(-1);
+    if (e.key === 'ArrowUp') step(-1);
+    if (e.key === 'ArrowDown') step(1);
   });
 
-  // Open on the tail.
-  sections[0].scrollIntoView({ behavior: 'auto' });
   show(0);
 </script>
 </body>
