@@ -22,18 +22,19 @@
      snap doing the locking. Regular web design — nothing is ever clipped:
      every piece is sized to fit inside its section with room to spare. */
   #journey {
-    height: 100dvh; overflow-y: auto;
+    height: 100svh; overflow-y: auto;
+    overscroll-behavior-y: contain;
     scroll-snap-type: y mandatory;
     scrollbar-width: none;
   }
   #journey::-webkit-scrollbar { display: none; }
   section {
-    height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always;
+    height: 100svh; scroll-snap-align: start; scroll-snap-stop: always;
     display: flex; align-items: center; justify-content: center;
     padding: 84px 20px calc(var(--panel-h) + 26px);
   }
   section img {
-    max-width: min(84vw, 520px); max-height: 56dvh; width: auto; height: auto;
+    max-width: min(84vw, 520px); max-height: 56svh; width: auto; height: auto;
     opacity: .3; transition: opacity .5s ease;
     user-select: none; -webkit-user-drag: none;
   }
