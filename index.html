@@ -173,17 +173,17 @@
     if (p.kind === 'tail') return {
       tag: 'TAIL', kick: 'FEED IT BLOOD — THE PROLOGUE', title: 'Feed It Blood',
       line: 'One night. Sixty miles. A debt paid in blood.',
-      acts: [['THE LETTERS', SUB, 1], ['GET THE BOOK', null, 0]]
+      acts: [['SUBSCRIBE', SUB, 1], ['GET THE BOOK', null, 0]]
     };
     if (p.kind === 'skull') return {
       tag: 'SKULL', kick: 'THE CAPSTONE', title: 'The Capstone',
       line: 'The novel, whole. It comes last.',
-      acts: [['BE THERE WHEN IT LANDS', SUB, 1]]
+      acts: [['SUBSCRIBE', SUB, 1]]
     };
     return {
       tag: p.roman, kick: 'PART ' + p.roman + ' OF THE DRAGON\u2019S SPINE',
-      title: 'Not yet released.', line: 'This piece of the dragon is still dark.',
-      acts: [['BE TOLD WHEN IT LIGHTS', SUB, 1]]
+      title: 'Not yet released.', line: 'A novella of The Dragon’s Spine.',
+      acts: [['SUBSCRIBE', SUB, 1]]
     };
   }
 
