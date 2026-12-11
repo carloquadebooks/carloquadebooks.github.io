@@ -189,17 +189,17 @@
     if (p.kind === 'tail') return {
       tag: 'SPIKE', kick: 'THE SPIKE OF THE DRAGON’S SPINE', title: 'Feed It Blood',
       line: 'One night. Sixty miles. A debt paid in blood.',
-      acts: [['READ', CH1, 1], ['SUBSCRIBE', SUBSCRIBE, 0], ['GET THE BOOK', null, 0]]
+      acts: [['READ', CH1, 1], ['SUBSTACK', SUB, 0], ['SUBSCRIBE', SUBSCRIBE, 0]]
     };
     if (p.kind === 'skull') return {
       tag: 'CAPSTONE', kick: 'THE CAPSTONE TO THE DRAGON’S SPINE', title: 'The Dragon’s Spine',
       line: 'The novel, whole. It comes last.',
-      acts: [['READ', SUB, 1], ['SUBSCRIBE', SUBSCRIBE, 0]]
+      acts: [['SUBSTACK', SUB, 1], ['SUBSCRIBE', SUBSCRIBE, 0]]
     };
     return {
       tag: p.roman, kick: 'PART ' + p.roman + ' OF THE DRAGON\u2019S SPINE',
       title: 'Not yet released.', line: 'New Parts are announced here first.',
-      acts: [['READ', SUB, 1], ['SUBSCRIBE', SUBSCRIBE, 0]]
+      acts: [['SUBSTACK', SUB, 1], ['SUBSCRIBE', SUBSCRIBE, 0]]
     };
   }
 
